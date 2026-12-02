@@ -211,7 +211,7 @@ body{background:transparent}
 .kt.on i{background:#fff;border-color:#fff}
 .kt.on i::after{content:"";position:absolute;left:3.9px;top:1.6px;width:3px;height:6px;border:solid var(--grad);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
 
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:14px 0 0;padding:4px;border-radius:14px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:4px;margin:14px 0 0;padding:4px;border-radius:14px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7)}
 .modes button{padding:9px 0;border-radius:10px;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .modes button[aria-selected=true]{background:var(--grad);color:#fff}
 .pick{padding:14px 0 6px;border-bottom:1px solid rgba(0,0,0,.055)}
@@ -265,7 +265,7 @@ html.ntn .keys{border-top:1px solid var(--t-edge);border-bottom:1px solid var(--
 html.ntn .scene{background:linear-gradient(#EAE4DD 0 92px,var(--t-page) 92px)!important}
 @media (prefers-color-scheme:dark){html.ntn .scene{background:linear-gradient(#2E2A26 0 92px,var(--t-page) 92px)!important}}
 html.ntn .top{padding-top:100px}
-html.ntn .modes{background:transparent;border:0;border-bottom:1px solid var(--t-edge);border-radius:0;padding:0 0 0;gap:14px;grid-template-columns:repeat(3,auto);justify-content:start}
+html.ntn .modes{background:transparent;border:0;border-bottom:1px solid var(--t-edge);border-radius:0;padding:0 0 0;gap:14px;grid-template-columns:repeat(4,auto);justify-content:start}
 html.ntn .modes button{border-radius:0;padding:8px 0;font-family:var(--serif);font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink2)}
 html.ntn .modes button[aria-selected=true]{background:transparent;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
 html.ntn .kt,html.ntn .chip{border-radius:4px}
@@ -326,10 +326,22 @@ html.f-sf{--serif:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue
 html.f-ntn{--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,"Noto Sans KR",sans-serif;--mono:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,"Noto Sans KR",sans-serif}
 html.f-sf body *,html.f-ntn body *{font-family:var(--serif)!important}
 html.f-sf text,html.f-ntn text{font-family:var(--serif)!important}
+.modes button.offb{padding:9px 12px;position:relative;margin-left:6px}
+.modes button.offb::before{content:"";position:absolute;left:-5px;top:20%;bottom:20%;width:1px;background:currentColor;opacity:.25}
+.modes button.offb[aria-pressed=true]{background:#6b6f76!important;color:#fff!important;box-shadow:none!important}
+html.ntn .modes button.offb{padding:8px 0;margin-left:4px}
+html.ntn .modes button.offb::before{left:-9px}
+html.ntn .modes button.offb[aria-pressed=true]{background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 #6b6f76!important}
+.offcard{display:none;margin:14px 0 0;padding:34px 20px;text-align:center;border-radius:18px}
+.offcard b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:6px}
+.offcard small{color:var(--ink2);font-size:13px}
+#app.dayoff .offcard{display:block}
+#app.dayoff .dialcard,#app.dayoff .keys,#app.dayoff .listcard,#app.dayoff .allclear{display:none!important}
 </style><script>try{const u=JSON.parse(localStorage.getItem('baseline:ui')||'{}'),c=document.documentElement.classList;if(u.t==='obsidian')c.add('obs','side');if(u.t==='health')c.add('obs','hlt','side');if(u.t==='healthpro')c.add('obs','hlt','hpro','side');if(u.a){document.documentElement.style.setProperty('--grad',u.a);document.documentElement.style.setProperty('--needle',u.a)}if(u.t==='notion')c.add('ntn','side');if(u.t==='things')c.add('obs','thg','side');if(u.f==='sf')c.add('f-sf');if(u.f==='ntn')c.add('f-ntn')}catch(e){}</script></head><body><div class="scene" aria-hidden="true"></div><div id="app">
 <div class="wrap">
 <header class="top"><div><b>S#01 / Baseline</b><span id="tDate"></span><a class="viewsw" href="classic.html">Classic view</a><button class="viewsw lookbtn" id="lookBtn" type="button">Look</button></div><div class="r"><b id="pct">0%</b><span id="sum"></span></div></header>
-<div class="modes" role="tablist" aria-label="Day type"><button data-m="weekday" role="tab">Weekday</button><button data-m="sat" role="tab">Sat · Holiday</button><button data-m="sun" role="tab">Sunday</button></div>
+<div class="modes" role="tablist" aria-label="Day type"><button data-m="weekday" role="tab">Weekday</button><button data-m="sat" role="tab">Sat · Holiday</button><button data-m="sun" role="tab">Sunday</button><button class="offb" id="offBtn" type="button" aria-pressed="false">Day off</button></div>
+<section class="offcard glass" aria-label="Day off"><b>Day off</b><small>Not tracked today. Nothing goes to Notion.</small></section>
 <div class="dialcard"><div class="dial"><svg viewBox="-190 -190 380 380" id="svg" aria-label="하루 루틴 시계"></svg>
 <div class="center"><div class="time" id="cTime"></div><div class="name" id="cName"></div><div class="cnt" id="cCnt"></div><div id="cNow"></div></div></div></div>
 <section class="keys glass" aria-label="Key habits"><div class="keys-head"><span>Key Habits</span><b id="kCount">0/5</b></div><div class="keys-row" id="keys"></div></section>
@@ -440,6 +452,11 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 /* the "record day": before wake-up still counts as the previous day */
 function recordDay(){const d=new Date();if(nowM()<toM(WD[0].s))d.setDate(d.getDate()-1);d.setHours(12,0,0,0);return d}
 function autoMode(){const w=recordDay().getDay();return w===6?'sat':w===0?'sun':'weekday'}
+/* day off: a day that isn't tracked at all (not a holiday). Stored per record day, this device. */
+const OFFK='day_off_v1';
+const offSet=()=>new Set(load(OFFK,[]));
+const isOff=k=>offSet().has(k);
+function toggleOff(){const k=ymd(recordDay()),s=offSet();s.has(k)?s.delete(k):s.add(k);save(OFFK,[...s].sort().slice(-400));render()}
 let MODE=(()=>{const m=load('dial_mode',null);return m&&m.day===ymd(recordDay())&&MODES[m.mode]?m.mode:autoMode()})();
 let D=MODES[MODE];
 pull();
@@ -478,7 +495,8 @@ function extraHTML(d){
 }
 function render(){
   const d=D[sel],cur=curIdx(),[dn,tt]=cnt(sel);
-  document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===MODE));
+  document.querySelectorAll('.modes button[data-m]').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===MODE));
+  const OFF=isOff(ymd(recordDay()));app.classList.toggle('dayoff',OFF);offBtn.setAttribute('aria-pressed',OFF);
   cTime.textContent=`${fmt(d.s)}–${fmt(d.e)}`;cName.textContent=d.name;
   cCnt.textContent=tt&&dn===tt?'complete':`${dn} / ${tt} done`;
   cNow.innerHTML=sel===cur?'<span class="now">Now</span>':(cur>=0?'<button class="tonow" id="toNow">Back to now</button>':'');const tn=document.getElementById('toNow');if(tn)tn.onclick=()=>{sel=nearIdx();render()};
@@ -495,12 +513,13 @@ function render(){
   keys.innerHTML=keyMap.map((m,n)=>`<button class="kt ${CK[m.x.L]?'on':''}" data-n="${n}" aria-pressed="${!!CK[m.x.L]}"><i></i><span class="kt-time">${fmt(D[m.i].s)}</span><span class="kt-name">${m.k}</span></button>`).join('');
   keys.querySelectorAll('.kt').forEach(b=>b.onclick=()=>{const m=keyMap[+b.dataset.n];CK[m.x.L]=!CK[m.x.L];persist();render()});
   let A=0,T=0;D.forEach((_,i)=>{const[x,y]=cnt(i);A+=x;T+=y});
-  sum.textContent=`${A} / ${T} complete`;pct.textContent=Math.round(A/T*100)+'%';kCount.textContent=keyMap.filter(m=>CK[m.x.L]).length+'/'+keyMap.length;
-  allclear.style.display=A===T?'block':'none';
+  sum.textContent=OFF?'Not tracked':`${A} / ${T} complete`;pct.textContent=OFF?'Day off':Math.round(A/T*100)+'%';kCount.textContent=keyMap.filter(m=>CK[m.x.L]).length+'/'+keyMap.length;
+  allclear.style.display=A===T&&!OFF?'block':'none';
   drawDial();
 }
 function setMode(m){MODE=m;D=MODES[m];save('dial_mode',{mode:m,day:ymd(recordDay())});pull();sel=nearIdx();render()}
-document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.querySelectorAll('.modes button[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+offBtn.onclick=toggleOff;
 prev.onclick=()=>{sel=(sel+D.length-1)%D.length;render()};
 next.onclick=()=>{sel=(sel+1)%D.length;render()};
 
@@ -525,13 +544,15 @@ let saveDate=new Date();
 function paintSaveDate(){const t=new Date();t.setHours(12,0,0,0);const diff=Math.round((saveDate-t)/864e5);
  dLabel.textContent=`${WK[saveDate.getDay()]}, ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][saveDate.getMonth()]} ${saveDate.getDate()}`;
  dHint.textContent=diff===0?'Today':diff===-1?'Yesterday':diff===1?'Tomorrow':ymd(saveDate);
- let A=0,T=0;D.forEach((_,i)=>{const[x,y]=cnt(i);A+=x;T+=y});dSum.textContent=`${A} / ${T} checked → ${{weekday:'Daily Log',sat:'Weekend Log',sun:'Baek Log'}[MODE]}`}
-function openSave(){saveDate=recordDay();paintSaveDate();doSave.textContent='Save';doSave.disabled=false;app.classList.add('open','open-save')}
+ let A=0,T=0;D.forEach((_,i)=>{const[x,y]=cnt(i);A+=x;T+=y});dSum.textContent=`${A} / ${T} checked → ${{weekday:'Daily Log',sat:'Weekend Log',sun:'Baek Log'}[MODE]}`;
+ const off=isOff(ymd(saveDate));if(off)dSum.textContent='Day off. Not tracked, nothing is saved.';doSave.disabled=off;doSave.textContent=off?'Day off':'Save'}
+function openSave(){saveDate=recordDay();paintSaveDate();app.classList.add('open','open-save')}
 function closeSaveSheet(){app.classList.remove('open','open-save')}
 dPrev.onclick=()=>{saveDate.setDate(saveDate.getDate()-1);paintSaveDate()};
 dNext.onclick=()=>{saveDate.setDate(saveDate.getDate()+1);paintSaveDate()};
 closeSave.onclick=closeSaveSheet;
 async function saveToNotion(){
+ if(isOff(ymd(saveDate)))return;
  const checks={};D.forEach(d=>d.items.forEach(x=>{checks[x.L]=!!CK[x.L]}));
  const day={type:DAYTYPE[MODE]};
  if(MODE==='sat')Object.assign(day,{A:WE.A,B:WE.B,C:WE.C,note:WE.note});
@@ -543,7 +564,7 @@ async function saveToNotion(){
 doSave.onclick=saveToNotion;
 saveBtn.onclick=openSave;
 resetBtn.onclick=()=>{if(confirm(`Reset ${DAYTYPE[MODE]} checks?`)){CK={};WE={A:'',B:'',C:'',baek:false,note:''};persist();persistWE();render()}};
-window.addEventListener('storage',e=>{if(e.key===KEY||e.key===WSTORE[MODE]){pull();render()}if(e.key==='buys_v4'){buys=load('buys_v4',[]);renderBuys()}});
+window.addEventListener('storage',e=>{if(e.key===KEY||e.key===WSTORE[MODE]){pull();render()}if(e.key===OFFK)render();if(e.key==='buys_v4'){buys=load('buys_v4',[]);renderBuys()}});
 window.addEventListener('pageshow',()=>{pull();buys=load('buys_v4',[]);renderBuys();render()});
 sky();renderBuys();render();
 setInterval(()=>{sky();drawDial()},60000);
