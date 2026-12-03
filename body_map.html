@@ -3,160 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#D6D6D3">
-<title>Body Map</title>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FFFFFF">
+<title>Stance</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--ink:#181818;--ink2:#6b6b6b;--ink3:#9b9b9b;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);--grad:#3d3d3a;--ember:#e14b4b;--sans:'EB Garamond',Georgia,serif;--mono:'JetBrains Mono',monospace}
-html{background:#D6D6D3}
-body{min-height:100svh;background:#D6D6D3;color:var(--ink);font-family:var(--sans)}
-.app{width:min(100%,460px);margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
-.back{display:inline-block;margin:0 4px 10px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:6px 0}
-.head{display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px 18px}
-.head h1{font-size:30px;font-weight:600;line-height:1.05}
-.head span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(22px) saturate(200%);-webkit-backdrop-filter:blur(22px) saturate(200%);border-radius:22px;border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(40,46,50,.08)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:14px;border-radius:999px}
-.seg button{border:0;background:none;padding:9px 0;border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);cursor:pointer}
-.seg button.on{background:var(--grad);color:#fff;font-weight:700}
-.stage{padding:10px 6px 6px;margin-bottom:14px}
-.stage svg{display:none;width:100%;height:auto;max-height:64svh}
-.stage svg.on{display:block}
-svg .shape{fill:rgba(255,255,255,.35);stroke:#3d3d3a;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;cursor:pointer;transition:fill .15s,stroke-width .15s}
-svg .deco{fill:none;stroke:#3d3d3a;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.55;pointer-events:none}
-svg .dash{stroke-dasharray:3 3}
-svg .hit{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
-svg [data-k]{cursor:pointer;outline:none}
-svg [data-k]:hover .shape,svg [data-k].on .shape{fill:rgba(61,61,58,.18)}
-svg [data-k].on .shape{stroke-width:2.2}
-svg .lead{stroke:#3d3d3a;stroke-width:.8;opacity:.45;fill:none}
-svg .skin{fill:#F5F5F3;stroke:#3d3d3a;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;transition:fill .15s}
-svg .hairfill{fill:#E2E1DD;stroke:#3d3d3a;stroke-width:1.3;stroke-linejoin:round;transition:fill .15s}
-svg .strand{fill:none;stroke:#3d3d3a;stroke-width:.9;stroke-linecap:round;opacity:.32;pointer-events:none}
-svg .fine{fill:none;stroke:#3d3d3a;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.6;pointer-events:none}
-svg .lid{fill:none;stroke:#181818;stroke-width:2.1;stroke-linecap:round;pointer-events:none}
-svg .brow{fill:#3d3d3a;stroke:none;pointer-events:none;opacity:.85}
-svg .eyew{fill:#fff;stroke:#3d3d3a;stroke-width:1;transition:fill .15s}
-svg .lip{fill:#ECEBE8;stroke:#3d3d3a;stroke-width:1.3;stroke-linejoin:round;transition:fill .15s}
-svg .tooth{fill:#fff;stroke:#3d3d3a;stroke-width:.9;transition:fill .15s}
-svg .zline{fill:none;stroke:#3d3d3a;stroke-width:1.4;stroke-dasharray:3 3;stroke-linecap:round;pointer-events:none}
-svg .zhit{fill:none;stroke:transparent;stroke-linecap:round;pointer-events:stroke;cursor:pointer}
-svg .ldot{fill:#3d3d3a;opacity:.55}
-svg [data-k]:hover .skin,svg [data-k].on .skin{fill:#DCDBD7}
-svg [data-k]:hover .hairfill,svg [data-k].on .hairfill{fill:#C9C8C3}
-svg [data-k]:hover .eyew,svg [data-k].on .eyew{fill:#DCDBD7}
-svg [data-k]:hover .lip,svg [data-k].on .lip{fill:#C6C5C1}
-svg [data-k]:hover .tooth,svg [data-k].on .tooth{fill:#BDBCB8}
-svg [data-k].on .skin,svg [data-k].on .hairfill,svg [data-k].on .lip{stroke-width:2}
-svg [data-k]:hover .zline,svg [data-k].on .zline{stroke-width:3.2;stroke-dasharray:none}
-svg .lb{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;fill:#6b6b6b;text-transform:uppercase}
-svg g.lbg.on .lb,svg g.lbg:hover .lb{fill:#181818;font-weight:700}
-svg g.lbg.on .lead{opacity:1}
-.info{padding:18px 18px 16px;margin-bottom:14px}
-.i-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.i-st.fix{color:var(--ember);font-weight:700}
-.i-name{font-size:26px;font-weight:600;margin:6px 0 10px}
-.i-row{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
-.i-row b{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:500;padding-top:3px}
-.i-row .empty{color:var(--ink2)}
-.open{display:flex;justify-content:center;align-items:center;margin-top:12px;min-height:46px;border-radius:14px;background:var(--grad);color:#fff;text-decoration:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-.open.off{opacity:.35;pointer-events:none}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:14px}
-.chip{border:1px solid var(--line2);background:rgba(255,255,255,.5);border-radius:999px;padding:7px 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);cursor:pointer}
-.chip.on{background:var(--grad);border-color:var(--grad);color:#fff;font-weight:700}
-.chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ember);margin-right:6px;vertical-align:1px}
-.legend{padding:10px 4px 0;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink3)}
-.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ember);margin-right:6px}
-.legend.src{padding-top:4px;min-height:17px}
-.legend.src i{background:var(--ink3)}
-.legend.src.live i{background:#3f8f5f}
+:root{--ink:#1d1d1f;--ink2:#5f6368;--ink3:#8a8f98;--line:rgba(0,0,0,.08);--edge:rgba(0,0,0,.08);--glass:#F7F8FA;--glass-hi:rgba(0,0,0,.04);--needle:#7e0000;--serif:'EB Garamond',Georgia,'Noto Serif KR',serif;
+ --bm-hi:#FFFFFF;--bm-mid:#F1F1F4;--bm-lo:#DCDCE2;--bm-line:#C9C9D1}
+html,body{background:#fff;color:var(--ink);font-family:var(--serif)}
+.app{max-width:1080px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 22px calc(40px + env(safe-area-inset-bottom))}
+.back{display:inline-block;color:var(--needle);text-decoration:none;font-size:15px;margin-bottom:10px}
+.head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.head h1{font-size:40px;font-weight:400;line-height:1;display:flex;align-items:center;gap:12px}
+.head h1 svg{width:28px;height:28px;color:#78716C}
+.head .sub{font-size:17px;color:var(--ink3)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.bm-card{background:var(--glass);border:.5px solid var(--edge);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+.bm-stage{padding:14px 16px 16px;display:flex;flex-direction:column}
+.bm-figs{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:6px}
+.bm-fig{flex:none;height:560px;width:152px}
+.bm-hw{display:flex;flex-direction:column;align-items:center}
+.bm-k{display:flex;justify-content:space-between;font:600 10.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding:10px 12px 8px}
+.bm-head{flex:none;width:220px;height:267px;overflow:visible}
+.bm-tx{fill:var(--ink2);font-family:var(--serif)}
+.bm-dot{cursor:pointer}
+.bm-leg{display:flex;gap:14px;font-size:13px;color:var(--ink2);margin-top:6px}
+.bm-leg span{display:inline-flex;align-items:center;gap:6px}
+.bm-li i,.bm-leg i{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.side{display:flex;flex-direction:column;gap:14px}
+.bm-list{padding:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+.bm-li{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:16px}
+.bm-li:hover{background:var(--glass-hi)}
+.bm-li.on{background:color-mix(in srgb,var(--needle) 10%,transparent);font-weight:600}
+.bm-li span{flex:1}
+.bm-det{padding:20px 22px}
+.bm-dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bm-dh h2{font-size:30px;font-weight:400}
+.bm-st{padding:3px 10px;border-radius:999px;background:var(--line);font:600 12px system-ui,sans-serif;color:var(--ink2)}
+.bm-st.fix{background:color-mix(in srgb,var(--needle) 12%,transparent);color:var(--needle)}
+.bm-zone{margin-left:auto;font:11px ui-monospace,Menlo,monospace;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.bm-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:12px 0 0;margin-top:12px;border-top:.5px solid var(--line);font-size:16px;line-height:1.5}
+.bm-row b{font:600 10.5px/2 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.bm-row .empty{color:var(--ink3)}
+.open{display:block;margin-top:18px;text-align:center;padding:12px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;letter-spacing:.04em}
+.src{display:flex;align-items:center;gap:7px;font:12px system-ui,sans-serif;color:var(--ink3);padding:0 4px}
+.src i{width:7px;height:7px;border-radius:50%;background:var(--ink3)}.src.live i{background:#34C759}
+@media (max-width:820px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .head h1{font-size:34px}
+ .bm-fig{height:400px;width:109px}
+ .bm-head{width:170px;height:206px}
+ .bm-figs{gap:2px}
+ .bm-li{font-size:15px;padding:7px 10px}
+ .bm-det{padding:16px 18px}
+ .bm-dh h2{font-size:24px}
+ .bm-row{font-size:15px}
+}
+@media (prefers-color-scheme:dark){
+ :root{--ink:#F2F2F4;--ink2:#B8BCC4;--ink3:#8A8F98;--line:rgba(255,255,255,.1);--edge:rgba(255,255,255,.08);--glass:#1C1C1E;--glass-hi:rgba(255,255,255,.05);--needle:#E05A5A;--bm-hi:#3A3A3E;--bm-mid:#2C2C30;--bm-lo:#1E1E22;--bm-line:#4A4A50}
+ html,body{background:#111}
+ .open{background:#F2F2F4;color:#111}
+}
 </style>
 </head>
 <body>
 <div class="app">
-  <a class="back" href="index.html">← Baseline</a>
-  <div class="head"><h1>Body Map.</h1><span>Tap a zone</span></div>
-
-  <div class="seg glass" id="seg">
-    <button data-v="face" class="on">Face</button><button data-v="front">Front</button><button data-v="back">Back</button>
+  <a class="back" href="./">‹ Baseline</a>
+  <div class="head"><h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".6"/></svg>Stance</h1><span class="sub" id="sub"></span></div>
+  <div class="wrap">
+    <div class="bm-card bm-stage"><div class="bm-figs" id="figs"></div>
+      <div class="bm-leg"><span><i style="background:var(--needle)"></i>Fix now</span><span><i style="background:var(--ink3)"></i>Maintain</span></div></div>
+    <div class="side">
+      <div class="bm-card bm-list" id="list"></div>
+      <div class="bm-card bm-det" id="det"></div>
+      <div class="src" id="src"><i></i>저장된 사본</div>
+    </div>
   </div>
-
-  <div class="stage glass">
-    <!-- FACE -->
-    <svg id="v-face" class="on" viewBox="-20 0 360 392" role="img" aria-label="Face map">
-      <g data-k="hair" tabindex="0"><path class="hairfill" d="M160 40 C214 40 260 84 262 160 C263 218 266 276 278 332 C264 350 222 344 160 336 C98 344 56 350 42 332 C54 276 57 218 58 160 C60 84 106 40 160 40 Z"/>
-      <path class="strand" d="M236 80 C256 132 252 232 264 316"/><path class="strand" d="M248 114 C260 184 256 252 270 322"/>
-      <path class="strand" d="M84 80C64 132 68 232 56 316"/><path class="strand" d="M72 114C60 184 64 252 50 322"/></g>
-      <path class="skin nofx" d="M160 262 C172 262 178 270 178 284 C178 310 186 328 208 338 C238 348 272 358 300 384 C304 388 304 390 304 390 C240 390 200 390 160 390 C120 390 80 390 16 390 C16 390 16 388 20 384 C48 358 82 348 112 338 C134 328 142 310 142 284 C142 270 148 262 160 262 Z"/>
-      <path class="fine" d="M136 350 Q148 356 158 352"/><path class="fine" d="M184 350Q172 356 162 352"/>
-      <g data-k="face" tabindex="0"><path class="skin" d="M160 92 C204 92 236 120 236 166 C236 202 224 232 204 256 C190 274 176 286 160 286 C144 286 130 274 116 256 C96 232 84 202 84 166 C84 120 116 92 160 92 Z"/></g>
-      <ellipse cx="111" cy="207" rx="15" ry="8" fill="#e6a59a" opacity=".22" pointer-events="none"/><ellipse cx="209" cy="207" rx="15" ry="8" fill="#e6a59a" opacity=".22" pointer-events="none"/>
-      <g data-k="hair" tabindex="0"><path class="hairfill" d="M164 46 C214 46 252 90 253 160 C254 212 256 256 268 302 C252 286 245 256 241 214 C238 168 226 122 196 104 C184 98 172 96 164 96 Z"/><path class="hairfill" d="M156 46C106 46 68 90 67 160C66 212 64 256 52 302C68 286 75 256 79 214C82 168 94 122 124 104C136 98 148 96 156 96Z"/>
-      <path class="hairfill" d="M160 95 C138 96 114 106 102 128 C96 142 98 156 103 166 C107 148 116 130 132 118 C143 110 153 106 160 104 Z"/><path class="hairfill" d="M160 95 C182 96 206 106 218 128 C224 142 222 156 217 166 C213 148 204 130 188 118 C177 110 167 106 160 104 Z"/>
-      <path class="strand" d="M168 54 C204 60 238 98 244 164"/><path class="strand" d="M152 54C116 60 82 98 76 164"/>
-      <path class="strand" d="M150 102 C130 110 114 126 108 146"/><path class="strand" d="M170 102 C190 110 206 126 212 146"/></g>
-      <g data-k="scalp" tabindex="0"><path class="zhit" style="stroke-width:24" d="M160 50 L160 92"/><path class="zline" d="M160 50 L160 92"/></g>
-      <path class="brow" d="M169 151 C182 145 200 144 213 148 C200 147 184 149 169 154 Z"/><path class="brow" d="M151 151C138 145 120 144 107 148C120 147 136 149 151 154Z"/>
-      <g data-k="eyes" tabindex="0"><ellipse class="hit" cx="194" cy="166" rx="30" ry="20"/><ellipse class="hit" cx="126" cy="166" rx="30" ry="20"/>
-      <clipPath id="clipR"><path d="M176 167 C182 155 203 153 213 163 C206 175 186 177 176 167 Z"/></clipPath><path class="eyew" d="M176 167 C182 155 203 153 213 163 C206 175 186 177 176 167 Z"/><g clip-path="url(#clipR)"><circle cx="194" cy="165.5" r="8.2" fill="#4a4743"/><circle cx="194" cy="165.5" r="3.6" fill="#181818"/><circle cx="196.6" cy="162.8" r="1.9" fill="#fff"/><circle cx="191.4" cy="168.6" r=".9" fill="#fff" opacity=".8"/></g>
-      <path class="lid" d="M176 167 C182 155 203 153 213 163"/><path class="lid" style="stroke-width:1.2" d="M213 163 Q216 161 218 158"/><path class="fine" style="opacity:.55" d="M179 160 C187 151 202 150 211 156"/><path class="fine" style="opacity:.45" d="M179 175 C188 181 202 180 210 173"/>
-      <clipPath id="clipL"><path d="M144 167C138 155 117 153 107 163C114 175 134 177 144 167Z"/></clipPath><path class="eyew" d="M144 167C138 155 117 153 107 163C114 175 134 177 144 167Z"/><g clip-path="url(#clipL)"><circle cx="126" cy="165.5" r="8.2" fill="#4a4743"/><circle cx="126" cy="165.5" r="3.6" fill="#181818"/><circle cx="128.6" cy="162.8" r="1.9" fill="#fff"/><circle cx="123.4" cy="168.6" r=".9" fill="#fff" opacity=".8"/></g>
-      <path class="lid" d="M144 167C138 155 117 153 107 163"/><path class="lid" style="stroke-width:1.2" d="M107 163Q104 161 102 158"/><path class="fine" style="opacity:.55" d="M141 160C133 151 118 150 109 156"/><path class="fine" style="opacity:.45" d="M141 175C132 181 118 180 110 173"/></g>
-      <path class="fine" style="opacity:.45" d="M162 190 C163 199 164 205 163 210"/><path class="fine" style="opacity:.75" d="M153 216 C157 220 163 220 167 216"/>
-      <g data-k="jaw" tabindex="0"><path class="zhit" style="stroke-width:26" d="M226 200 C222 222 212 242 196 262"/><path class="zhit" style="stroke-width:26" d="M94 200C98 222 108 242 124 262"/><path class="zline" d="M226 200 C222 222 212 242 196 262"/><path class="zline" d="M94 200C98 222 108 242 124 262"/></g>
-      <g data-k="lips" tabindex="0"><path class="lip" d="M143 243 C150 246.5 170 246.5 177 243 C173 252.5 166 256 160 256 C154 256 147 252.5 143 243 Z"/><path class="lip" d="M143 243 C149 239.5 152 236 156 236.5 C158 236.8 159 238.5 160 238.5 C161 238.5 162 236.8 164 236.5 C168 236 171 239.5 177 243 C169 241.8 151 241.8 143 243 Z"/></g>
-      <path class="fine" style="opacity:.3" d="M152 270 Q160 273 168 270"/>
-      <g data-k="teeth" tabindex="0"><ellipse class="hit" cx="160" cy="244" rx="18" ry="5"/><path class="tooth" d="M148 243.2 C154 242 166 242 172 243.2 C170 246 150 246 148 243.2 Z"/></g>
-      <g class="lbg" data-k="scalp"><line class="lead" x1="160" y1="26" x2="160" y2="50"/><circle class="ldot" cx="160" cy="50" r="1.8"/><text class="lb" x="160" y="20" text-anchor="middle">Scalp</text></g>
-      <g class="lbg" data-k="hair"><line class="lead" x1="300" y1="122" x2="247" y2="122"/><circle class="ldot" cx="247" cy="122" r="1.8"/><text class="lb" x="332" y="125" text-anchor="end">Hair</text></g>
-      <g class="lbg" data-k="eyes"><line class="lead" x1="26" y1="166" x2="108" y2="166"/><circle class="ldot" cx="108" cy="166" r="1.8"/><text class="lb" x="-12" y="169" text-anchor="start">Eyes</text></g>
-      <g class="lbg" data-k="face"><line class="lead" x1="272" y1="212" x2="224" y2="212"/><circle class="ldot" cx="224" cy="212" r="1.8"/><text class="lb" x="332" y="215" text-anchor="end">Face skin</text></g>
-      <g class="lbg" data-k="lips"><line class="lead" x1="24" y1="248" x2="146" y2="248"/><circle class="ldot" cx="146" cy="248" r="1.8"/><text class="lb" x="-12" y="251" text-anchor="start">Lips</text></g>
-      <g class="lbg" data-k="teeth"><line class="lead" x1="298" y1="244" x2="170" y2="244"/><circle class="ldot" cx="170" cy="244" r="1.8"/><text class="lb" x="332" y="247" text-anchor="end">Teeth</text></g>
-      <g class="lbg" data-k="jaw"><line class="lead" x1="18" y1="270" x2="124" y2="262"/><circle class="ldot" cx="124" cy="262" r="1.8"/><text class="lb" x="-12" y="273" text-anchor="start">Jaw</text></g>
-      </svg>
-
-    <!-- FRONT -->
-    <svg id="v-front" viewBox="0 0 320 340" role="img" aria-label="Body front map">
-      <ellipse class="deco" cx="160" cy="40" rx="24" ry="30"/><path class="deco" d="M148 68 L148 90"/><path class="deco" d="M172 68 L172 90"/>
-      <g data-k="whole" tabindex="0">
-        <path class="shape" d="M102 100 Q160 84 218 100 L212 290 Q160 304 108 290 Z"/>
-        <rect class="shape" x="-13" y="0" width="26" height="176" rx="13" transform="translate(94 108) rotate(12)"/>
-        <rect class="shape" x="-13" y="0" width="26" height="176" rx="13" transform="translate(226 108) rotate(-12)"/>
-      </g>
-      <g data-k="underarms" tabindex="0">
-        <circle class="shape dash" cx="106" cy="152" r="13"/><circle class="shape dash" cx="214" cy="152" r="13"/>
-      </g>
-      <g class="lbg" data-k="underarms"><line class="lead" x1="74" y1="156" x2="92" y2="153"/><text class="lb" x="12" y="159">Underarms</text></g>
-      <g class="lbg" data-k="whole"><line class="lead" x1="250" y1="321" x2="192" y2="284"/><text class="lb" x="308" y="325" text-anchor="end">Whole body</text></g>
-    </svg>
-
-    <!-- BACK -->
-    <svg id="v-back" viewBox="0 0 320 340" role="img" aria-label="Body back map">
-      <ellipse class="deco" cx="160" cy="40" rx="24" ry="30"/><path class="deco" d="M148 68 L148 90"/><path class="deco" d="M172 68 L172 90"/>
-      <g data-k="whole" tabindex="0">
-        <path class="shape" d="M102 100 Q160 84 218 100 L212 290 Q160 304 108 290 Z"/>
-        <rect class="shape" x="-13" y="0" width="26" height="176" rx="13" transform="translate(94 108) rotate(12)"/>
-        <rect class="shape" x="-13" y="0" width="26" height="176" rx="13" transform="translate(226 108) rotate(-12)"/>
-      </g>
-      <path class="deco" d="M160 94 L160 290"/>
-      <g data-k="back" tabindex="0"><path class="shape dash" d="M118 112 Q160 100 202 112 L198 206 Q160 216 122 206 Z"/></g>
-      <g class="lbg" data-k="back"><line class="lead" x1="52" y1="152" x2="116" y2="152"/><text class="lb" x="12" y="155">Back</text></g>
-      <g class="lbg" data-k="whole"><line class="lead" x1="250" y1="321" x2="192" y2="284"/><text class="lb" x="308" y="325" text-anchor="end">Whole body</text></g>
-    </svg>
-  </div>
-
-  <section class="info glass" id="info"></section>
-
-  <div class="chips glass" id="chips"></div>
-  <div class="legend"><i></i>Fix now</div>
-  <div class="legend src" id="src" aria-live="polite"></div>
 </div>
-
 <script>
-// Snapshot of the Notion "Body Parts" database (Body Map.). It is shown first and whenever Notion can't be reached;
-// /api/bodymap then overwrites name/zone/status/goal/now with the live Notion values (see loadLive below).
+// Snapshot of the Notion "Body Parts" database. Shown first and whenever Notion can't be reached;
+// /api/bodymap then overwrites name/zone/status/goal/now with the live values (see loadLive).
 const N='https://app.notion.com/p/';
 const P={
  eyes:{name:'Eyes',zone:'Head',view:'face',status:'Fix now',goal:'눈 수분 개선 (건조 완화)',now:'렌즈 착용 (최대 8시간) · 보존제 없는 1회용 습윤 점안액 사용 중',url:N+'400d6b58c4ff81c7a9c4dd4130d0d0ff'},
@@ -170,84 +96,72 @@ const P={
  underarms:{name:'Underarms',zone:'Body',view:'front',status:'',goal:'',now:'나이아신아마이드 (착색 완화) · Driclor 주 2–3회',url:N+'400d6b58c4ff817d8ff2fd1bb0ce6077'},
  whole:{name:'Whole body',zone:'Body',view:'front',status:'',goal:'',now:'AM / PM 서플리먼트',url:N+'400d6b58c4ff8147a4d9e310a2bebe54'}
 };
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function showView(v){$$('.stage svg').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+const BM_BODY="M106 63 C106.2 65.5 105.7 74.5 107 78 C108.3 81.5 110.8 82.3 114 84 C117.2 85.7 122.3 86.7 126 88 C129.7 89.3 133.5 90.0 136 92 C138.5 94.0 139.8 96.7 141 100 C142.2 103.3 142.5 107.0 143 112 C143.5 117.0 143.7 123.7 144 130 C144.3 136.3 144.7 143.0 145 150 C145.3 157.0 145.3 164.5 146 172 C146.7 179.5 148.2 187.8 149 195 C149.8 202.2 150.5 208.8 151 215 C151.5 221.2 151.3 226.5 152 232 C152.7 237.5 154.3 243.0 155 248 C155.7 253.0 156.5 258.0 156 262 C155.5 266.0 153.5 271.0 152 272 C150.5 273.0 148.2 270.7 147 268 C145.8 265.3 145.7 261.3 145 256 C144.3 250.7 144.0 243.3 143 236 C142.0 228.7 140.5 221.0 139 212 C137.5 203.0 135.3 192.0 134 182 C132.7 172.0 131.7 160.7 131 152 C130.3 143.3 130.7 135.3 130 130 C129.3 124.7 127.7 119.7 127 120 C126.3 120.3 126.0 127.3 126 132 C126.0 136.7 127.2 142.8 127 148 C126.8 153.2 126.3 156.7 125 163 C123.7 169.3 120.3 179.8 119 186 C117.7 192.2 116.3 194.0 117 200 C117.7 206.0 120.8 214.7 123 222 C125.2 229.3 128.5 237.0 130 244 C131.5 251.0 131.8 256.0 132 264 C132.2 272.0 131.7 282.3 131 292 C130.3 301.7 129.2 312.7 128 322 C126.8 331.3 124.8 341.3 124 348 C123.2 354.7 122.7 355.7 123 362 C123.3 368.3 125.7 378.7 126 386 C126.3 393.3 126.3 397.0 125 406 C123.7 415.0 119.3 432.3 118 440 C116.7 447.7 116.3 447.8 117 452 C117.7 456.2 121.5 461.7 122 465 C122.5 468.3 122.3 470.8 120 472 C117.7 473.2 110.2 473.7 108 472 C105.8 470.3 106.8 466.0 107 462 C107.2 458.0 108.5 455.0 109 448 C109.5 441.0 109.8 429.0 110 420 C110.2 411.0 110.3 403.7 110 394 C109.7 384.3 108.5 370.0 108 362 C107.5 354.0 107.3 354.3 107 346 C106.7 337.7 106.7 322.0 106 312 C105.3 302.0 104.0 292.3 103 286 C102.0 279.7 101.0 274.0 100 274 C99.0 274.0 98.0 279.7 97 286 C96.0 292.3 94.7 302.0 94 312 C93.3 322.0 93.3 337.7 93 346 C92.7 354.3 92.5 354.0 92 362 C91.5 370.0 90.3 384.3 90 394 C89.7 403.7 89.8 411.0 90 420 C90.2 429.0 90.5 441.0 91 448 C91.5 455.0 92.8 458.0 93 462 C93.2 466.0 94.2 470.3 92 472 C89.8 473.7 82.3 473.2 80 472 C77.7 470.8 77.5 468.3 78 465 C78.5 461.7 82.3 456.2 83 452 C83.7 447.8 83.3 447.7 82 440 C80.7 432.3 76.3 415.0 75 406 C73.7 397.0 73.7 393.3 74 386 C74.3 378.7 76.7 368.3 77 362 C77.3 355.7 76.8 354.7 76 348 C75.2 341.3 73.2 331.3 72 322 C70.8 312.7 69.7 301.7 69 292 C68.3 282.3 67.8 272.0 68 264 C68.2 256.0 68.5 251.0 70 244 C71.5 237.0 74.8 229.3 77 222 C79.2 214.7 82.3 206.0 83 200 C83.7 194.0 82.3 192.2 81 186 C79.7 179.8 76.3 169.3 75 163 C73.7 156.7 73.2 153.2 73 148 C72.8 142.8 74.0 136.7 74 132 C74.0 127.3 73.7 120.3 73 120 C72.3 119.7 70.7 124.7 70 130 C69.3 135.3 69.7 143.3 69 152 C68.3 160.7 67.3 172.0 66 182 C64.7 192.0 62.5 203.0 61 212 C59.5 221.0 58.0 228.7 57 236 C56.0 243.3 55.7 250.7 55 256 C54.3 261.3 54.2 265.3 53 268 C51.8 270.7 49.5 273.0 48 272 C46.5 271.0 44.5 266.0 44 262 C43.5 258.0 44.3 253.0 45 248 C45.7 243.0 47.3 237.5 48 232 C48.7 226.5 48.5 221.2 49 215 C49.5 208.8 50.2 202.2 51 195 C51.8 187.8 53.3 179.5 54 172 C54.7 164.5 54.7 157.0 55 150 C55.3 143.0 55.7 136.3 56 130 C56.3 123.7 56.5 117.0 57 112 C57.5 107.0 57.8 103.3 59 100 C60.2 96.7 61.5 94.0 64 92 C66.5 90.0 70.3 89.3 74 88 C77.7 86.7 82.8 85.7 86 84 C89.2 82.3 91.7 81.5 93 78 C94.3 74.5 93.8 65.5 94 63Z";
+const BM_HEAD="M100 6 C103.0 6.0 106.5 6.5 109 8 C111.5 9.5 113.6 11.8 115 15 C116.4 18.2 117.2 23.2 117.5 27 C117.8 30.8 117.5 34.5 117 38 C116.5 41.5 115.7 44.8 114.5 48 C113.3 51.2 111.6 54.5 110 57 C108.4 59.5 106.7 61.6 105 63 C103.3 64.4 101.7 65.5 100 65.5 C98.3 65.5 96.7 64.4 95 63 C93.3 61.6 91.6 59.5 90 57 C88.4 54.5 86.7 51.2 85.5 48 C84.3 44.8 83.5 41.5 83 38 C82.5 34.5 82.2 30.8 82.5 27 C82.8 23.2 83.6 18.2 85 15 C86.4 11.8 88.5 9.5 91 8 C93.5 6.5 97.0 6.0 100 6Z";
+const BM_DET="<g fill='none' stroke='#CFCFD6' stroke-width='.6' stroke-linecap='round' opacity='.9'><path d='M88 92q6 2 11 1M112 92q-6 2-11 1'/><path d='M84 150q8 10 16 4q8 6 16-4' opacity='.7'/><path d='M100 100v84' opacity='.45'/><path d='M99 206q1 2 2 0' opacity='.8'/><path d='M80 232q20 26 40 0' opacity='.45'/><path d='M86 352q4 3 8 0M106 352q4 3 8 0' opacity='.6'/><path d='M58 175q3 2 6 0M136 175q3 2 6 0' opacity='.5'/></g>";
+const BM_XY={"Scalp": [100, 12], "Hair": [113, 16], "Eyes": [107, 33.5], "Face skin": [89, 42], "Lips": [96, 51], "Teeth": [102, 52.5], "Jaw": [109, 57], "Underarms": [73, 126], "Ribs": [114, 172], "Back": [87, 190], "Whole body": [100, 250]};
+const ORD=['Scalp','Hair','Eyes','Face skin','Lips','Teeth','Jaw','Underarms','Ribs','Back','Whole body'];
+const $=s=>document.querySelector(s);
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let cur=null;
-function select(k){
-  const p=P[k];if(!p)return;
-  cur=k;
-  showView(p.view);
-  $$('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
-  $$('.chip').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
-  $('#info').innerHTML=
-   '<div class="i-top"><span>'+esc(p.zone)+'</span><span class="i-st '+(p.status==='Fix now'?'fix':'')+'">'+esc(p.status||'')+'</span></div>'+
-   '<h2 class="i-name">'+esc(p.name)+'</h2>'+
-   '<div class="i-row"><b>Goal</b><span class="'+(p.goal?'':'empty')+'">'+(p.goal?esc(p.goal):'아직 안 적음')+'</span></div>'+
-   '<div class="i-row"><b>Now</b><span>'+esc(p.now)+'</span></div>'+
-   '<a class="open" target="_blank" rel="noopener" href="'+p.url+'">Open in Notion ↗</a>';
+const fix=p=>p.status==='Fix now';
+const col=p=>fix(p)?'var(--needle)':'var(--ink3)';
+const keys=()=>Object.keys(P).sort((a,b)=>{const i=ORD.indexOf(P[a].name),j=ORD.indexOf(P[b].name);return (i<0?99:i)-(j<0?99:j)});
+function dot(k,big){const p=P[k],xy=BM_XY[p.name];if(!xy)return '';const on=k===cur,rr=big?(on?2.6:1.8):(on?6.5:5);
+ return `<g class="bm-dot" data-k="${k}" role="button" tabindex="0" aria-label="${esc(p.name)}">${on?`<circle cx="${xy[0]}" cy="${xy[1]}" r="${big?5:13}" fill="none" stroke="${col(p)}" stroke-width="${big?.4:1}" opacity=".55"/>`:''}<circle cx="${xy[0]}" cy="${xy[1]}" r="${rr}" fill="${col(p)}" stroke="#fff" stroke-width="${big?.6:2}"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${big?4:14}" fill="transparent"/></g>`}
+function render(){
+ const K=keys(),headK=K.filter(k=>P[k].zone!=='Body'&&BM_XY[P[k].name]),bodyK=K.filter(k=>P[k].zone==='Body');
+ if(!cur||!P[cur])cur=K.find(k=>fix(P[k]))||K[0];
+ $('#sub').textContent=`${K.length} parts · ${K.filter(k=>fix(P[k])).length} fix now`;
+ const grad=`<defs><linearGradient id="bmg" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="var(--bm-hi)"/><stop offset=".5" stop-color="var(--bm-mid)"/><stop offset="1" stop-color="var(--bm-lo)"/></linearGradient><filter id="bmsh" x="-30%" y="-5%" width="160%" height="115%"><feDropShadow dx="3" dy="8" stdDeviation="7" flood-color="#1c1c28" flood-opacity=".10"/></filter></defs>`;
+ const fig=`<svg class="bm-fig" viewBox="34 -6 132 494" role="img" aria-label="Body">${grad}<ellipse cx="100" cy="478" rx="34" ry="4.5" fill="#000" opacity=".07"/><g filter="url(#bmsh)"><path d="${BM_BODY}" fill="url(#bmg)"/><path d="${BM_HEAD}" fill="url(#bmg)"/></g><path d="${BM_BODY}" fill="none" stroke="var(--bm-line)" stroke-width=".7"/><path d="${BM_HEAD}" fill="none" stroke="var(--bm-line)" stroke-width=".7"/>${BM_DET}<circle cx="100" cy="36" r="38" fill="none" stroke="var(--needle)" stroke-width=".7" stroke-dasharray="2 3" opacity=".55"/>${bodyK.map(k=>dot(k,false)).join('')}</svg>`;
+ const head=`<svg class="bm-head" viewBox="72 2 56 68" role="img" aria-label="Head">${grad.replace('id="bmg"','id="bmg2"').replace(/<filter[\s\S]*<\/filter>/,'')}<path d="${BM_HEAD}" fill="url(#bmg2)" stroke="var(--bm-line)" stroke-width=".4"/>${headK.map(k=>{const p=P[k],[x,y]=BM_XY[p.name],R=x>=100;return dot(k,true)+`<text x="${x+(R?(k===cur?6:4):-4)}" y="${y+1.2}" font-size="3.4" text-anchor="${R?'start':'end'}" class="bm-tx">${esc(p.name)}</text>`}).join('')}</svg>`;
+ $('#figs').innerHTML=fig+`<div class="bm-hw"><div class="bm-k">Head · ${headK.length}</div>${head}</div>`;
+ $('#list').innerHTML=K.map(k=>`<button class="bm-li${k===cur?' on':''}" data-k="${k}"><i style="background:${col(P[k])}"></i><span>${esc(P[k].name)}</span></button>`).join('');
+ const p=P[cur];
+ $('#det').innerHTML=p?`<div class="bm-dh"><h2>${esc(p.name)}</h2>${p.status?`<span class="bm-st ${fix(p)?'fix':''}">${esc(p.status)}</span>`:''}<span class="bm-zone">${esc(p.zone||'')}</span></div>
+  <div class="bm-row"><b>Now</b><span>${esc(p.now||'—')}</span></div>
+  <div class="bm-row"><b>Goal</b><span class="${p.goal?'':'empty'}">${p.goal?esc(p.goal):'아직 안 적음'}</span></div>
+  ${p.url?`<a class="open" target="_blank" rel="noopener" href="${esc(p.url)}">Open in Notion ↗</a>`:''}`:'<p class="empty">No parts yet.</p>';
 }
-$('#info').innerHTML='<div class="i-top"><span>Body Map</span><span></span></div><h2 class="i-name">Tap a zone</h2><div class="i-row"><b>Tip</b><span class="empty">눈, 두피, 입술… 부위를 누르면 목표와 지금 하는 것이 나오고, 버튼으로 Notion 페이지가 열려요.</span></div><a class="open off">Open in Notion ↗</a>';
-function renderChips(){
-  $('#chips').innerHTML=Object.keys(P).map(k=>'<button type="button" class="chip'+(k===cur?' on':'')+'" data-k="'+k+'">'+(P[k].status==='Fix now'?'<i></i>':'')+esc(P[k].name)+'</button>').join('');
-}
-renderChips();
-
-// ---- live data from Notion (via /api/bodymap) -------------------------------------------------
-// Any failure (offline, no permission, bad JSON, slow) just keeps whatever is already on screen.
+render();
+// ---- live data from Notion (via /api/bodymap). Any failure keeps what's on screen. ----
 const LIVE_KEY='bodymap_live_v1';
 const idOf=u=>{const m=/[0-9a-f]{32}$/i.exec(String(u||''));return m?m[0].toLowerCase():''};
 const str=v=>typeof v==='string'?v:'';
-function setSrc(state,msg){const el=$('#src');if(!el)return;el.className='legend src'+(state==='live'?' live':'');el.innerHTML='<i></i>'+esc(msg)}
+function setSrc(state,msg){const el=$('#src');el.className='src'+(state==='live'?' live':'');el.innerHTML='<i></i>'+esc(msg)}
 function applyLive(parts){
-  if(!Array.isArray(parts))return 0;
-  let n=0;
+  if(!Array.isArray(parts))return 0;let n=0;
   parts.forEach(row=>{
     if(!row||typeof row!=='object')return;
-    const id=str(row.id).replace(/-/g,'').toLowerCase();
-    const k=Object.keys(P).find(key=>idOf(P[key].url)===id);
-    if(!k)return;
-    const name=str(row.name).trim(),now=str(row.now).trim();
-    P[k]=Object.assign({},P[k],{
-      name:name||P[k].name,
-      zone:str(row.zone)||P[k].zone,
-      status:str(row.status),
-      goal:str(row.goal).trim(),
-      now:now||P[k].now
-    });
+    const id=str(row.id).replace(/-/g,'').toLowerCase();if(!/^[0-9a-f]{32}$/.test(id))return;
+    let k=Object.keys(P).find(key=>idOf(P[key].url)===id);
+    const name=str(row.name).trim();
+    if(!k){if(!name)return;k='n'+id.slice(0,8);P[k]={name,zone:'',status:'',goal:'',now:'',url:N+id}}
+    P[k]=Object.assign({},P[k],{name:name||P[k].name,zone:str(row.zone)||P[k].zone,status:str(row.status),goal:str(row.goal).trim(),now:str(row.now).trim()||P[k].now});
     n++;
   });
-  if(n){
-    renderChips();
-    if(cur){const on=$('.stage svg.on');select(cur);if(on)showView(on.id.slice(2))}
-  }
-  return n;
+  if(n)render();return n;
 }
 const REASON={object_not_found:'Notion 연동 권한 확인 필요',unauthorized:'Notion 토큰 확인 필요',restricted_resource:'Notion 연동 권한 확인 필요',no_token:'서버에 Notion 토큰 없음',timeout:'Notion 응답 지연',network:'네트워크 오류'};
 function timeLabel(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
 async function loadLive(){
   try{const c=JSON.parse(localStorage.getItem(LIVE_KEY)||'null');if(c&&c.parts&&applyLive(c.parts))setSrc('copy','마지막으로 불러온 Notion 내용 · 확인 중…')}catch(e){}
-  const ctrl=typeof AbortController==='function'?new AbortController():null;
-  const timer=setTimeout(()=>ctrl&&ctrl.abort(),8000);
+  const ctrl=typeof AbortController==='function'?new AbortController():null;const timer=setTimeout(()=>ctrl&&ctrl.abort(),8000);
   try{
     const r=await fetch('/api/bodymap',{cache:'no-store',signal:ctrl?ctrl.signal:undefined});
     const j=await r.json().catch(()=>null);
-    if(!r.ok||!j||j.ok!==true){
-      setSrc('copy','저장된 사본 표시 중 · '+(REASON[j&&j.reason]||'Notion을 불러오지 못했어요'));
-      return;
-    }
+    if(!r.ok||!j||j.ok!==true){setSrc('copy','저장된 사본 표시 중 · '+(REASON[j&&j.reason]||'Notion을 불러오지 못했어요'));return}
     const n=applyLive(j.parts);
     if(!n){setSrc('copy','저장된 사본 표시 중 · Notion에서 부위를 찾지 못했어요');return}
     try{localStorage.setItem(LIVE_KEY,JSON.stringify({at:j.at,parts:j.parts}))}catch(e){}
     setSrc('live','Notion과 연결됨 · '+timeLabel(j.at)+' 기준');
-  }catch(e){
-    setSrc('copy','저장된 사본 표시 중 · '+(e&&e.name==='AbortError'?REASON.timeout:'Notion을 불러오지 못했어요'));
-  }finally{clearTimeout(timer)}
+  }catch(e){setSrc('copy','저장된 사본 표시 중 · '+(e&&e.name==='AbortError'?REASON.timeout:'Notion을 불러오지 못했어요'))}
+  finally{clearTimeout(timer)}
 }
 loadLive();
-$$('#seg button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.v)));
-document.addEventListener('click',e=>{const el=e.target.closest('[data-k]');if(el)select(el.dataset.k)});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.k){e.preventDefault();select(e.target.dataset.k)}});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-k]');if(el){cur=el.dataset.k;render()}});
+document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('[data-k]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cur=el.dataset.k;render()}});
 </script>
 </body>
 </html>
