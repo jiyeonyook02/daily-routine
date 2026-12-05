@@ -370,10 +370,10 @@ html.ntn .modes button.offb[aria-pressed=true]{background:transparent!important;
 const WD=[
 {s:"06:45",e:"07:00",name:"Wake & morning",g:[
  ["Wake up",[["Get up at alarm","Move within 5 seconds. No snooze."]]],
- ["Morning routine",[["Oil pulling (5 min)","1 tsp coconut oil."],["Brush teeth","Including tongue scraping."],["Check weather","Bring umbrella if rain expected."],["Morning hydration",""]]]]},
+ ["Morning routine",[["Oil pulling (5 min)","1 tsp coconut oil."],["Brush teeth","Including tongue scraping."],["Check weather","Bring umbrella if rain expected."],["Morning hydration",""],["Weigh in","After the bathroom, before eating. Log it in Stance."]]]]},
 {s:"07:00",e:"07:20",name:"Shower & hair",g:[
  ["Shower",[["Lukewarm shower","Hot water destroys lipid barrier. End with cold water."]]],
- ["Hair, daily",[["Shampoo → Conditioner (2–3 min) → Cold rinse","Mid-lengths to ends only. Never on scalp."],["Blow dry → Moroccan hair oil","Apply oil before blow drying. Ends only."]]],
+ ["Hair, daily",[["Shampoo → Conditioner (2–3 min) → Cold rinse","Mid-lengths to ends only. Never on scalp."],["Heat protectant","Before blow drying or styling. Mid-lengths to ends."],["Blow dry → Moroccan hair oil","Apply oil before blow drying. Ends only."]]],
  ["Hair mask day · 2–3×/wk",[["Shampoo → Hair mask → Cold rinse → Oil","Skip conditioner on hair mask days."]]],
  ["Scalp & back",[["Scalp care, PDRN ampoule","On towel-dried scalp."],["Back brush","While washing."],["Back acne treatment","Acnon or BHA body wash."],["Niacinamide on underarms","Fades discoloration over time."],["Driclor","Completely dry underarms.","2–3×/week"]]],
  ["Body",[["Body lotion, while skin is damp",""],["Exfoliate","Daily exfoliation damages the skin barrier.","1–2×/wk"]]]]},
@@ -404,11 +404,11 @@ const toM=t=>+t.slice(0,2)*60+ +t.slice(3);
 const fmt=t=>+t.slice(0,2)>=24?String(+t.slice(0,2)-24).padStart(2,"0")+t.slice(2):t;
 const prep=arr=>{arr.forEach(d=>d.items=d.g.flatMap(g=>g[1]));return arr};
 prep(WD);
-const LABELS=['Wake Up','Oil Pulling','Brush Teeth AM','Check Weather','Morning Hydration','Shower','Hair Care - Shampoo','Hair Care - Oil','Hair Mask','Body Lotion','Exfoliate','Insert Lenses','Accessories','AM Cleanser','AM Toner','Serum AM','Moisturizer AM','Sunscreen','Lip SPF','Primer','Makeup','Deodorant','Body Spray','Review Plan','Morning Mindset','Music Podcast','Research A','Lunch','Lunch Dental','AM Supplements','Research B','Dinner','Semiconductor Study','PM Supplements','Remove Lenses','English Vocab','Reading','Decompress','Strength Training','Cardio','Stretching','PM Shower','Back Brush','Back Acne','Niacinamide Underarms','Driclor','Scalp Care PDRN','Double Cleanse','Reedle Shot','Glycolic','PM Toner','Serum PM','Retinol','Moisturizer PM','Spot Care','Lip Care','Jaw Eye Massager','Floss PM','Brush Teeth PM','Teeth Whitening','Retainer','Pillowcase','Phone Off','Set Alarm','Magnesium'];
+const LABELS=['Wake Up','Oil Pulling','Brush Teeth AM','Check Weather','Morning Hydration','Shower','Hair Care - Shampoo','Hair Care - Oil','Hair Mask','Body Lotion','Exfoliate','Insert Lenses','Accessories','AM Cleanser','AM Toner','Serum AM','Moisturizer AM','Sunscreen','Lip SPF','Primer','Makeup','Deodorant','Body Spray','Review Plan','Morning Mindset','Music Podcast','Research A','Lunch','Lunch Dental','AM Supplements','Research B','Dinner','Semiconductor Study','PM Supplements','Remove Lenses','English Vocab','Reading','Decompress','Strength Training','Cardio','Stretching','PM Shower','Back Brush','Back Acne','Niacinamide Underarms','Driclor','Scalp Care PDRN','Double Cleanse','Reedle Shot','Glycolic','PM Toner','Serum PM','Retinol','Moisturizer PM','Spot Care','Lip Care','Jaw Eye Massager','Floss PM','Brush Teeth PM','Teeth Whitening','Retainer','Pillowcase','Phone Off','Set Alarm','Magnesium','Heat Protectant','Weigh In'];
 /* classic view / Notion order: Return comes after Lab · evening there */
 /* item order (labels are the Notion columns); LABELS above stays the saved-check schema */
 const MOVED=['Scalp Care PDRN','Back Brush','Back Acne','Niacinamide Underarms','Driclor'],MERGED=['AM Toner','Serum AM','Moisturizer AM'];
-const ORDER=LABELS.filter(l=>!MOVED.includes(l)&&!MERGED.includes(l)&&l!=='PM Shower');ORDER.splice(ORDER.indexOf('Hair Mask')+1,0,...MOVED);
+const ORDER=LABELS.filter(l=>!MOVED.includes(l)&&!MERGED.includes(l)&&l!=='PM Shower');ORDER.splice(ORDER.indexOf('Hair Mask')+1,0,...MOVED);ORDER.splice(ORDER.indexOf('Heat Protectant'),1);ORDER.splice(ORDER.indexOf('Weigh In'),1);ORDER.splice(ORDER.indexOf('Morning Hydration')+1,0,'Weigh In');ORDER.splice(ORDER.indexOf('Hair Care - Oil'),0,'Heat Protectant');
 [0,1,2,3,4,5,7,6,8,9,10,11].flatMap(i=>WD[i].items).forEach((x,n)=>{x.L=ORDER[n];if(x.L==='AM Cleanser')x.LX=MERGED});
 /* not habits yet (not bought): keep labels for saved-check indexes, hide from lists */
 const HIDE=new Set(['Niacinamide Underarms','Driclor']);
