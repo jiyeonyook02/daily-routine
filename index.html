@@ -391,7 +391,7 @@ const WD=[
 {s:"19:30",e:"23:00",name:"Lab · evening",g:[
  ["",[["Dinner at 19:30","Eat light."],["Semiconductor study","Pomodoro / deep work."],["PM supplements, with dinner","NAC, Magnesium, Zinc, B complex, Probiotics.","","PM Supp"]]]]},
 {s:"23:00",e:"23:40",name:"Work out",g:[
- ["",[["Strength training","Squat, deadlift, pull-up, bench press.","3×/week"],["Cardio","20–30 min.","3–4×/week"],["Stretching + foam rolling","Daily 10 min."]]]]},
+ ["",[["Stretch before bed","15 min. Alo Wellness Club stretch or yoga nidra."]]]]},
 {s:"23:40",e:"23:50",name:"PM skin",g:[
  ["",[["① Double cleanse","Senka All Clear Water (cotton pad) → 미감수 foam."],["② Reedle Shot 100","Wed · Sat. First on dry bare skin, wait until absorbed. No glycolic or retinol that night.","2×/wk"],["③ Glycolic 7%","Mon · Thu. The Ordinary toning solution on a cotton pad, no rinse.","2×/wk"],["④ Toner","식물나라 뽀얀쌀 맑은톤 토너."],["⑤ Serum","Same as morning: COSRX 6 Peptide → Biodance."],["⑥ Retinol","Tue · Fri · Sun. The Ordinary Retinol 0.5% in Squalane.","3×/wk"],["⑦ Moisturizer","CNP 프로폴리스 앰플 샷 크림."],["⑧ Spot care","Acnon on breakouts only.","as needed"],["⑨ Lip Vaseline","Thick layer right before bed."]]]]},
 {s:"23:50",e:"24:00",name:"Massage & dental",g:[
@@ -408,7 +408,7 @@ const LABELS=['Wake Up','Oil Pulling','Brush Teeth AM','Check Weather','Morning 
 /* classic view / Notion order: Return comes after Lab · evening there */
 /* item order (labels are the Notion columns); LABELS above stays the saved-check schema */
 const MOVED=['Scalp Care PDRN','Back Brush','Back Acne','Niacinamide Underarms','Driclor'],MERGED=['AM Toner','Serum AM','Moisturizer AM'];
-const ORDER=LABELS.filter(l=>!MOVED.includes(l)&&!MERGED.includes(l)&&l!=='PM Shower');ORDER.splice(ORDER.indexOf('Hair Mask')+1,0,...MOVED);ORDER.splice(ORDER.indexOf('Heat Protectant'),1);ORDER.splice(ORDER.indexOf('Weigh In'),1);ORDER.splice(ORDER.indexOf('Morning Hydration')+1,0,'Weigh In');ORDER.splice(ORDER.indexOf('Hair Care - Oil'),0,'Heat Protectant');
+const ORDER=LABELS.filter(l=>!MOVED.includes(l)&&!MERGED.includes(l)&&l!=='PM Shower'&&l!=='Strength Training'&&l!=='Cardio');ORDER.splice(ORDER.indexOf('Hair Mask')+1,0,...MOVED);ORDER.splice(ORDER.indexOf('Heat Protectant'),1);ORDER.splice(ORDER.indexOf('Weigh In'),1);ORDER.splice(ORDER.indexOf('Morning Hydration')+1,0,'Weigh In');ORDER.splice(ORDER.indexOf('Hair Care - Oil'),0,'Heat Protectant');
 [0,1,2,3,4,5,7,6,8,9,10,11].flatMap(i=>WD[i].items).forEach((x,n)=>{x.L=ORDER[n];if(x.L==='AM Cleanser')x.LX=MERGED});
 /* not habits yet (not bought): keep labels for saved-check indexes, hide from lists */
 const HIDE=new Set(['Niacinamide Underarms','Driclor']);
