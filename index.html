@@ -370,7 +370,7 @@ html.ntn .modes button.offb[aria-pressed=true]{background:transparent!important;
 const WD=[
 {s:"06:45",e:"07:00",name:"Wake & morning",g:[
  ["Wake up",[["Get up at alarm","Move within 5 seconds. No snooze."]]],
- ["Morning routine",[["Oil pulling (5 min)","1 tsp coconut oil."],["Brush teeth","Including tongue scraping."],["Check weather","Bring umbrella if rain expected."],["Morning hydration",""],["Weigh in","After the bathroom, before eating. Log it in Stance."]]]]},
+ ["Morning routine",[["Oil pulling (5 min)","1 tsp coconut oil."],["Brush teeth","Including tongue scraping."],["Check weather","Bring umbrella if rain expected."],["Morning hydration",""]]]]},
 {s:"07:00",e:"07:20",name:"Shower & hair",g:[
  ["Shower",[["Lukewarm shower","Hot water destroys lipid barrier. End with cold water."]]],
  ["Hair, daily",[["Shampoo → Conditioner (2–3 min) → Cold rinse","Mid-lengths to ends only. Never on scalp."],["Heat protectant","Before blow drying or styling. Mid-lengths to ends."],["Blow dry → Moroccan hair oil","Apply oil before blow drying. Ends only."]]],
@@ -398,7 +398,7 @@ const WD=[
  ["Massage",[["Jaw + eye + scalp massager","Lymph flow route. Scalp included.","4×/wk","Massage"]]],
  ["Dental care",[["Floss","Before brushing."],["Brush teeth","2+ min."],["Whitening treatment","Strips or pen, per product."],["Retainer, clean and insert","Insert after brushing.","","Retainer"]]]]},
 {s:"24:00",e:"24:30",name:"Wind down",g:[
- ["",[["Check pillowcase","2×/wk."],["Phone off 30 min before bed","Dim warm lights."],["Set tomorrow's alarm","One alarm, no snooze."],["Magnesium glycinate before bed","200–400mg."]]]]}];
+ ["",[["Weigh in","Right before bed, after the bathroom. Log it in Stance."],["Check pillowcase","2×/wk."],["Phone off 30 min before bed","Dim warm lights."],["Set tomorrow's alarm","One alarm, no snooze."],["Magnesium glycinate before bed","200–400mg."]]]]}];
 
 const toM=t=>+t.slice(0,2)*60+ +t.slice(3);
 const fmt=t=>+t.slice(0,2)>=24?String(+t.slice(0,2)-24).padStart(2,"0")+t.slice(2):t;
@@ -408,7 +408,7 @@ const LABELS=['Wake Up','Oil Pulling','Brush Teeth AM','Check Weather','Morning 
 /* classic view / Notion order: Return comes after Lab · evening there */
 /* item order (labels are the Notion columns); LABELS above stays the saved-check schema */
 const MOVED=['Scalp Care PDRN','Back Brush','Back Acne','Niacinamide Underarms','Driclor'],MERGED=['AM Toner','Serum AM','Moisturizer AM'];
-const ORDER=LABELS.filter(l=>!MOVED.includes(l)&&!MERGED.includes(l)&&l!=='PM Shower'&&l!=='Strength Training'&&l!=='Cardio');ORDER.splice(ORDER.indexOf('Hair Mask')+1,0,...MOVED);ORDER.splice(ORDER.indexOf('Heat Protectant'),1);ORDER.splice(ORDER.indexOf('Weigh In'),1);ORDER.splice(ORDER.indexOf('Morning Hydration')+1,0,'Weigh In');ORDER.splice(ORDER.indexOf('Hair Care - Oil'),0,'Heat Protectant');
+const ORDER=LABELS.filter(l=>!MOVED.includes(l)&&!MERGED.includes(l)&&l!=='PM Shower'&&l!=='Strength Training'&&l!=='Cardio');ORDER.splice(ORDER.indexOf('Hair Mask')+1,0,...MOVED);ORDER.splice(ORDER.indexOf('Heat Protectant'),1);ORDER.splice(ORDER.indexOf('Weigh In'),1);ORDER.splice(ORDER.indexOf('Pillowcase'),0,'Weigh In');ORDER.splice(ORDER.indexOf('Hair Care - Oil'),0,'Heat Protectant');
 [0,1,2,3,4,5,7,6,8,9,10,11].flatMap(i=>WD[i].items).forEach((x,n)=>{x.L=ORDER[n];if(x.L==='AM Cleanser')x.LX=MERGED});
 /* not habits yet (not bought): keep labels for saved-check indexes, hide from lists */
 const HIDE=new Set(['Niacinamide Underarms','Driclor']);
