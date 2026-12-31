@@ -439,6 +439,11 @@ const MODES={
 [sec('Lens & AM skin'),sec('Return')].forEach(d=>{d.g=noLens(d.g);d.items=d.g.flatMap(g=>g[1])});
 /* weekday lab blocks shown as Day A/B/C (renamed last: lookups above use the old names) */
 {const RN={'Lab · morning':'Day A','Lab · afternoon':'Day B','Lab · evening':'Day C'};WD.forEach(d=>{if(RN[d.name])d.name=RN[d.name]});Object.values(MODES).flat().forEach(d=>{if(d.name==='Lens & AM skin')d.name='AM skin'})}
+/* weekday times follow the Sync plan (S#01). Weekend keeps its own times. */
+{const T=[['Wake & morning','07:30','07:40'],['Shower & hair','07:40','07:55'],['AM skin','07:55','08:10'],['Commute','08:10','08:30'],['Day A','08:30','13:00'],['Day B','13:00','18:00'],['Day C','18:00','23:00'],['Return','23:00','23:30'],['Work out','23:30','23:35'],['Massage & dental','23:35','23:45'],['PM skin','23:45','23:55'],['Wind down','23:55','24:00']];
+ const redo=x=>x[0]==='Dinner at 19:30'?Object.assign([...x],{L:x.L,LX:x.LX,0:'Dinner at 18:00'}):x;
+ const W=T.map(([n,s,e])=>{const d=WD.find(z=>z.name===n);return {...d,s,e,g:d.g.map(([l,its])=>[l,its.map(redo)])}});
+ if(W.length===WD.length)MODES.weekday=prep(W)}
 const DAYTYPE={weekday:'Weekday',sat:'Saturday',sun:'Sunday'};
 
 /* each day type keeps its own checks; weekday shares routine_v4 with the classic view */
