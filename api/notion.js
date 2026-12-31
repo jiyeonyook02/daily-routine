@@ -1,6 +1,7 @@
 // Session #01 의 Monthly Overview(1~12월) / year view(연도) 페이지 ID.
 // 저장할 때 Daily Log 행을 해당 월·연도에 자동으로 연결한다.
-const MONTH_PAGES = [
+const MONTH_PAGES = {
+  2026: [
   '3ecd6b58c4ff80bf8fdfd2ca9fa2d54b', // January
   '3ecd6b58c4ff804da3a3cec26ccc1704', // February
   '3ecd6b58c4ff80539906cf6f6bd7d419', // March
@@ -13,7 +14,22 @@ const MONTH_PAGES = [
   '3ecd6b58c4ff80eeae98c2cc8eda5083', // October
   '3ecd6b58c4ff80278c29e1e1c67c7014', // November
   '3ecd6b58c4ff802fb529e859f9644bde'  // December
-];
+  ],
+  2027: [
+  '447d6b58c4ff81d394dff29f3680d6e0', // January
+  '447d6b58c4ff815bbb01ef884a22eb8a', // February
+  '447d6b58c4ff810583b7e49f6c54a89f', // March
+  '447d6b58c4ff815caea6f6fae0635bda', // April
+  '447d6b58c4ff8178b7def8814b9d6c54', // May
+  '447d6b58c4ff81388b65e08e97f99dba', // June
+  '447d6b58c4ff819f9c40feb2ef9d70cc', // July
+  '447d6b58c4ff815c9c09cb21dacf6623', // August
+  '447d6b58c4ff81a98dc6f42565519b97', // September
+  '447d6b58c4ff81738753f1ebeecae1d6', // October
+  '447d6b58c4ff817daceae57ec876c587', // November
+  '447d6b58c4ff81539247f3818c1603b9'  // December
+  ]
+};
 const YEAR_PAGES = {
   2026: '3edd6b58c4ff8073af70ead66c998a50',
   2027: '3edd6b58c4ff8052bd0ff2ec108a5db1',
@@ -29,7 +45,8 @@ function relationProps(date) {
   const year = Number(m[1]);
   const month = Number(m[2]);
   if (YEAR_PAGES[year]) props['Year'] = { relation: [{ id: YEAR_PAGES[year] }] };
-  if (month >= 1 && month <= 12) props['Monthly Overview'] = { relation: [{ id: MONTH_PAGES[month - 1] }] };
+  const monthPage = MONTH_PAGES[year] && MONTH_PAGES[year][month - 1];
+  if (monthPage) props['Monthly Overview'] = { relation: [{ id: monthPage }] };
   return props;
 }
 
